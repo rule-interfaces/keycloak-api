@@ -1,0 +1,579 @@
+{
+  "namespace": "Keycloak",
+  "root": "/admin",
+  "operations": {
+    "PUT /admin/realms/{realm}/default-default-client-scopes/{clientScopeId}": "add",
+    "PUT /admin/realms/{realm}/default-optional-client-scopes/{clientScopeId}": "add",
+    "PUT /admin/realms/{realm}/default-groups/{groupId}": "add",
+    "PUT /admin/realms/{realm}/clients/{client-uuid}/default-client-scopes/{clientScopeId}": "add",
+    "PUT /admin/realms/{realm}/clients/{client-uuid}/optional-client-scopes/{clientScopeId}": "add",
+    "PUT /admin/realms/{realm}/users/{user-id}/groups/{groupId}": "add",
+    "PUT /admin/realms/{realm}/organizations/{org-id}/groups/{group-id}/members/{userId}": "add",
+    "POST /admin/realms/{realm}/client-scopes/{client-scope-id}/scope-mappings/clients/{client}": "create",
+    "POST /admin/realms/{realm}/client-templates/{client-scope-id}/scope-mappings/clients/{client}": "create",
+    "POST /admin/realms/{realm}/clients/{client-uuid}/scope-mappings/clients/{client}": "create",
+    "POST /admin/realms/{realm}/groups/{group-id}/role-mappings/clients/{client-id}": "create",
+    "POST /admin/realms/{realm}/users/{user-id}/role-mappings/clients/{client-id}": "create",
+    "POST /admin/realms/{realm}/organizations/{org-id}/groups/{group-id}/role-mappings/clients/{client-id}": "create",
+    "PUT /admin/realms/{realm}/users/{user-id}/execute-actions-email": "send",
+    "PUT /admin/realms/{realm}/users/{user-id}/reset-password-email": "send",
+    "PUT /admin/realms/{realm}/users/{user-id}/send-verify-email": "send",
+    "PUT /admin/realms/{realm}/users/{user-id}/disable-credential-types": "disable",
+    "POST /admin/realms/{realm}/users/{user-id}/credentials/{credentialId}/moveAfter/{newPreviousCredentialId}": "move",
+    "POST /admin/realms/{realm}/users/{user-id}/federated-identity/{provider}": "create",
+    "POST /admin/realms/{realm}/workflows/{id}/activate/{type}/{resourceId}": "run",
+    "POST /admin/realms/{realm}/workflows/{id}/deactivate/{type}/{resourceId}": "run"
+  },
+  "steps": {
+    "/admin/realms/{realm}/users/{user-id}": "user",
+    "/admin/realms/{realm}/attack-detection/brute-force/users/{userId}": "user",
+    "/admin/realms/{realm}/clients/{client-uuid}": "client",
+    "/admin/realms/{realm}/organizations/{org-id}": "organization",
+    "/admin/realms/{realm}/organizations/members/{member-id}": "member",
+    "/admin/realms/{realm}/organizations/{org-id}/members/{member-id}": "member",
+    "/admin/realms/{realm}/organizations/{org-id}/groups/{group-id}": "group",
+    "/admin/realms/{realm}/organizations/{org-id}/groups/{group-id}/members/{userId}": "member",
+    "/admin/realms/{realm}/organizations/{org-id}/identity-providers/{alias}": "identityProvider",
+    "/admin/realms/{realm}/organizations/{org-id}/groups/group-by-path/{path}": "groupByPath",
+    "/admin/realms/{realm}/group-by-path/{path}": "groupByPath",
+    "/admin/realms/{realm}/groups/{group-id}": "group",
+    "/admin/realms/{realm}/users/{user-id}/groups/{groupId}": "group",
+    "/admin/realms/{realm}/client-scopes/{client-scope-id}": "clientScope",
+    "/admin/realms/{realm}/client-templates/{client-scope-id}": "clientTemplate",
+    "/admin/realms/{realm}/components/{id}": "component",
+    "/admin/realms/{realm}/identity-provider/instances/{alias}": "instance",
+    "/admin/realms/{realm}/authentication/flows/{id}": "flow",
+    "/admin/realms/{realm}/authentication/executions/{executionId}": "execution",
+    "/admin/realms/{realm}/authentication/required-actions/{alias}": "requiredAction",
+    "/admin/realms/{realm}/authentication/config-description/{providerId}": "configDescription",
+    "/admin/realms/{realm}/roles/{role-name}": "role",
+    "/admin/realms/{realm}/roles-by-id/{role-id}": "roleById",
+    "/admin/realms/{realm}/clients/{client-uuid}/roles/{role-name}": "role",
+    "/admin/realms/{realm}/clients/{client-uuid}/certificates/{attr}": "certificate",
+    "/admin/realms/{realm}/clients/{client-uuid}/installation/providers/{providerId}": "provider",
+    "/admin/realms/{realm}/clients/{client-uuid}/evaluate-scopes/scope-mappings/{roleContainerId}": "roleContainer",
+    "/admin/realms/{realm}/users/{user-id}/credentials/{credentialId}": "credential",
+    "/admin/realms/{realm}/users/{user-id}/credentials/{credentialId}/moveAfter/{newPreviousCredentialId}": "moveAfter",
+    "/admin/realms/{realm}/users/{user-id}/consents/{client}": "consent",
+    "/admin/realms/{realm}/workflows/{id}": "workflow",
+    "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/resource/{resource-id}": "resource",
+    "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/scope/{scope-id}": "scope",
+    "/admin/realms/{realm}/default-groups/{groupId}": "defaultGroups",
+    "/admin/realms/{realm}/users/{user-id}/federated-identity/{provider}": "federatedIdentity",
+    "/admin/realms/{realm}/workflows/scheduled/{resource-id}": "scheduled",
+    "/admin/realms/{realm}/groups/{group-id}/role-mappings/clients/{client-id}": "client",
+    "/admin/realms/{realm}/users/{user-id}/role-mappings/clients/{client-id}": "client",
+    "/admin/realms/{realm}/organizations/{org-id}/groups/{group-id}/role-mappings/clients/{client-id}": "client",
+    "/admin/realms/{realm}/roles/{role-name}/composites/clients/{targetClientUuid}": "client",
+    "/admin/realms/{realm}/clients/{client-uuid}/roles/{role-name}/composites/clients/{targetClientUuid}": "client",
+    "/admin/realms/{realm}/roles-by-id/{role-id}/composites/clients/{clientUuid}": "client",
+    "/admin/realms/{realm}/users/{user-id}/offline-sessions/{clientUuid}": "offlineSessions"
+  },
+  "corrections": {
+    "paths": {
+      "/admin/realms/{realm}/client-policies/policies": {
+        "put": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/client-policies/profiles": {
+        "put": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/scope/{scope-id}": {
+        "put": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        },
+        "delete": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/client-secret/rotated": {
+        "delete": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/components/{id}": {
+        "put": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/instances/{alias}": {
+        "delete": {
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "No Content"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/scope": {
+        "post": {
+          "responses": {
+            "200": null,
+            "201": {
+              "description": "Created",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ScopeRepresentation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/components": {
+        "post": {
+          "responses": {
+            "200": null,
+            "201": {
+              "description": "Created"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/instances/{alias}/mappers": {
+        "post": {
+          "responses": {
+            "200": null,
+            "201": {
+              "description": "Created"
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/resource/{resource-id}/attributes": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/instances/{alias}/export": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/installation/providers/{providerId}": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/workflows": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/yaml": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/WorkflowRepresentation"
+                    }
+                  }
+                },
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/WorkflowRepresentation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/workflows/scheduled/{resource-id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/WorkflowRepresentation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/instances/{alias}/mapper-types": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "*/*": null,
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/IdentityProviderMapperTypeRepresentation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/client-description-converter": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": null,
+              "application/xml": null
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/certificates/{attr}/upload": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "keystoreFormat": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "keyAlias": {
+                      "type": "string"
+                    },
+                    "keyPassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    },
+                    "storePassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    }
+                  },
+                  "required": [
+                    "keystoreFormat",
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/certificates/{attr}/upload-certificate": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "keystoreFormat": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "keyAlias": {
+                      "type": "string"
+                    },
+                    "keyPassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    },
+                    "storePassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    }
+                  },
+                  "required": [
+                    "keystoreFormat",
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/upload-certificate": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "keystoreFormat": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "keyAlias": {
+                      "type": "string"
+                    },
+                    "keyPassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    },
+                    "storePassword": {
+                      "type": "string",
+                      "x-sensitive": true
+                    }
+                  },
+                  "required": [
+                    "keystoreFormat",
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/identity-provider/import-config": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "providerId": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "required": [
+                    "providerId",
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/localization/{locale}": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "format": null,
+                  "$ref": "#/components/schemas/RealmRepresentation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/partialImport": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "format": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/permission": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "format": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/policy": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "format": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "CredentialRepresentation": {
+          "properties": {
+            "value": {
+              "x-sensitive": true
+            },
+            "secretData": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "ClientRepresentation": {
+          "properties": {
+            "secret": {
+              "x-sensitive": true
+            },
+            "registrationAccessToken": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "KeyStoreConfig": {
+          "properties": {
+            "keyPassword": {
+              "x-sensitive": true
+            },
+            "storePassword": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "CertificateRepresentation": {
+          "properties": {
+            "privateKey": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "ClientInitialAccessPresentation": {
+          "properties": {
+            "token": {
+              "x-sensitive": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
