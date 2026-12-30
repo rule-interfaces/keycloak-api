@@ -1,10 +1,12 @@
 import Coder_Macros
+public import HTTP
+public import HTTP_Router_JSON
 public import JSON
 public import JSON_Macros
 
-extension Keycloak.Failure {
+extension Keycloak {
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, HTTP.Explanation, Hashable, Sendable {
         public var error: String?
         public var errorDescription: String?
         @Named("errorMessage")
@@ -18,7 +20,7 @@ extension Keycloak.Failure {
     }
 }
 
-extension Keycloak.Failure.Explanation {
+extension Keycloak.Explanation {
     public init(code: String?, reason: String?) {
         self.init(error: code, errorDescription: reason)
     }

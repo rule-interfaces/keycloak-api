@@ -45,13 +45,9 @@ let package = Package(
         .target(
             name: "Keycloak Types",
             dependencies: [
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "HTTP Router JSON", package: "http-router"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
             ]
