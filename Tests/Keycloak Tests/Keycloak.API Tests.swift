@@ -29,6 +29,13 @@ extension `Keycloak.API Tests` {
     }
 
     @Test
+    func `a token made from a string is written as that string`() {
+        let text = Swift.String(repeating: "t", count: 3)
+
+        #expect(Keycloak.Token(text).description == text)
+    }
+
+    @Test
     func `a user is read, and created without the fields that are absent`() async throws {
         let keycloak = Self.answering(.ok, #"{"id":"1","username":"alice","emailVerified":true}"#, expecting: "/admin/realms/master/users/1")
         let user = try await keycloak.realm("master").user("1").get()
