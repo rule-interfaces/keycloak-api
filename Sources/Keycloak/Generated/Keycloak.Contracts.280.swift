@@ -14,6 +14,7 @@ extension Keycloak.Path.Realm.User {
 }
 
 extension Keycloak.Path.Realm.User.ResetPasswordEmail {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func send(clientId: String? = nil, redirectUri: String? = nil) async throws(Keycloak.Failure) {
         try await self.contract.realms.users.resetPasswordEmail.send(
             realm: self.realmHeld,

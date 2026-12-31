@@ -15,6 +15,7 @@ extension Keycloak.Path.Realm.Authentication.Execution.Config {
 }
 
 extension Keycloak.Path.Realm.Authentication.Execution.Config.Item {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(Keycloak.Failure) -> Keycloak.AuthenticatorConfigRepresentation {
         try await self.contract.realms.authentication.executions.config.get(realm: self.realmHeld, executionId: self.executionId, id: self.id)
     }

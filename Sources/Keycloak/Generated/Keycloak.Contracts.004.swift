@@ -353,5 +353,6 @@ extension Keycloak.Path.Realm {
 
     public func pushRevocation() async throws(Keycloak.Failure) -> Keycloak.GlobalRequestResult { try await self.contract.realms.pushRevocation(realm: self.realmHeld) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func testSmtpConnection(_ request: [String: String]) async throws(Keycloak.Failure) { try await self.contract.realms.testSmtpConnection(realm: self.realmHeld, request) }
 }

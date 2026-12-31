@@ -13,6 +13,7 @@ extension Keycloak.Path.Realm.Authentication {
 }
 
 extension Keycloak.Path.Realm.Authentication.Config {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(id: String? = nil, alias: String? = nil, config: [String: String]? = nil) async throws(Keycloak.Failure) {
         try await self.contract.realms.authentication.config.create(realm: self.realmHeld, KeycloakContracts1.Realms.Authentication.Config.Request.Create(id: id, alias: alias, config: config))
     }

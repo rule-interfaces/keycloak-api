@@ -23,6 +23,7 @@ extension Keycloak.Path.Realm.Client.Certificate {
         try await self.contract.realms.clients.certificates.get(realm: self.realmHeld, clientUuid: self.clientUuid, attr: self.attr)
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func download(
         realmCertificate: Bool? = nil,
         storePassword: String? = nil,
@@ -50,10 +51,12 @@ extension Keycloak.Path.Realm.Client.Certificate {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func generate() async throws(Keycloak.Failure) -> Keycloak.CertificateRepresentation {
         try await self.contract.realms.clients.certificates.generate(realm: self.realmHeld, clientUuid: self.clientUuid, attr: self.attr)
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func generateAndDownload(
         realmCertificate: Bool? = nil,
         storePassword: String? = nil,
@@ -81,6 +84,7 @@ extension Keycloak.Path.Realm.Client.Certificate {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func upload(
         file: HTTP.Body.Multipart.File,
         keystoreFormat: String,

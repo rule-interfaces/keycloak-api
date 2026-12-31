@@ -14,7 +14,6 @@ public import Keycloak_Contracts_1
 public import Keycloak_Contracts_2
 public import Keycloak_Contracts_3
 public import Keycloak_Contracts_4
-public import Keycloak_Types
 
 extension KeycloakContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

@@ -1,5 +1,4 @@
 public import Keycloak_Contracts_3
-public import Keycloak_Types
 
 extension Keycloak.Path.Realm.Organization.Member {
     public struct MembershipType: Sendable {

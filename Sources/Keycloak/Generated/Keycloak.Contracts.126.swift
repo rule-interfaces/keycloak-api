@@ -1,5 +1,4 @@
 public import Keycloak_Contracts_2
-public import Keycloak_Types
 
 extension Keycloak.Path.Realm.Client.Authz {
     public struct ResourceServer: Sendable {

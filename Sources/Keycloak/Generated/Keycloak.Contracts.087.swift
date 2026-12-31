@@ -1,5 +1,4 @@
 public import Keycloak_Contracts_4
-public import Keycloak_Types
 
 extension Keycloak.Path.Realm.Users {
     public struct Profile: Sendable {

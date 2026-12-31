@@ -1,4 +1,4 @@
-public import Keycloak_Contracts_3
+import Keycloak_Contracts_3
 public import Keycloak_Types
 
 extension Keycloak.Path.Realm.Organization.Members {
@@ -14,10 +14,12 @@ extension Keycloak.Path.Realm.Organization.Members {
 }
 
 extension Keycloak.Path.Realm.Organization.Members.InviteUser {
-    public func create(
-        _ query: KeycloakContracts3.Realms.Organizations.Members.InviteUser.Request.CreateQuery,
-        _ request: KeycloakContracts3.Realms.Organizations.Members.InviteUser.Request.Create
-    ) async throws(Keycloak.Failure) {
-        try await self.contract.realms.organizations.members.inviteUser.create(realm: self.realmHeld, orgId: self.orgId, query, request)
+    public func create(clientId: String? = nil, email: String? = nil, firstName: String? = nil, lastName: String? = nil) async throws(Keycloak.Failure) {
+        try await self.contract.realms.organizations.members.inviteUser.create(
+            realm: self.realmHeld,
+            orgId: self.orgId,
+            KeycloakContracts3.Realms.Organizations.Members.InviteUser.Request.CreateQuery(clientId: clientId),
+            KeycloakContracts3.Realms.Organizations.Members.InviteUser.Request.Create(email: email, firstName: firstName, lastName: lastName)
+        )
     }
 }

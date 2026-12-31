@@ -14,6 +14,7 @@ extension Keycloak.Path.Realm.Client {
 }
 
 extension Keycloak.Path.Realm.Client.ScopeMappings {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(Keycloak.Failure) -> Keycloak.MappingsRepresentation {
         try await self.contract.realms.clients.scopeMappings.get(realm: self.realmHeld, clientUuid: self.clientUuid)
     }
