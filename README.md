@@ -1125,6 +1125,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/openapi.json` is Keycloak's own description of its Admin REST API, 417 operations, copied unchanged from the release archive `keycloak-api-docs-dist-26.8.4.zip` on Maven Central. It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Keycloak, whose project neither makes nor endorses it.
+`Tests/Fixtures/openapi.json` is Keycloak's own description of its Admin REST API, 417 operations, copied unchanged from [the newest release's documentation](https://www.keycloak.org/docs-api/latest/rest-api/openapi.json) by the [weekly update](.github/workflows/update.yml). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Keycloak, whose project neither makes nor endorses it.
 
 The generated code follows Keycloak's server where the description differs from it; `Tests/Fixtures/NOTICE.md` lists each correction. `swift run --traits Generator "Keycloak Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.

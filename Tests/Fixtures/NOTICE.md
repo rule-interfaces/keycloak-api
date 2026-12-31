@@ -1,14 +1,11 @@
 # Notice
 
-`openapi.json` in this folder is Keycloak's description of its Admin REST API, OpenAPI 3.0.3, 417 operations. It is
-`keycloak-api-docs-26.8.4/rest-api/openapi.json` of the release archive
-<https://repo1.maven.org/maven2/org/keycloak/keycloak-api-docs-dist/26.8.4/keycloak-api-docs-dist-26.8.4.zip>
-(SHA-1 `19a2d4f587c3e83f3e1598a1cbfb3fdd6d352bfa`), then the newest release. It was copied on 28 December 2026 from
-Google's mirror of Maven Central, which holds the same archive. It is licensed under the Apache License 2.0, the text
-of which is in `LICENSE`, taken unchanged from `LICENSE.txt` of https://github.com/keycloak/keycloak at tag `26.8.4`.
-That repository has no `NOTICE` file.
+`openapi.json` in this folder is Keycloak's description of its Admin REST API, copied from
+<https://www.keycloak.org/docs-api/latest/rest-api/openapi.json>, which holds that of the newest release. It is licensed
+under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from `LICENSE.txt` of
+https://github.com/keycloak/keycloak. That repository has no `NOTICE` file.
 
-The file was not changed: it is byte-identical to the one in the archive.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us.
 
 The file of the same name in Keycloak's repository holds only a few operations and is not used.
 
