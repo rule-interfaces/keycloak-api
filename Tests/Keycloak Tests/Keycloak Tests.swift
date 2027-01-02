@@ -24,7 +24,7 @@
         func client(answering body: Swift.String, status: IETF.RFC.`9110`.Status = .ok) -> HTTP.Client {
             HTTP.Client.answered { request in
                 self.asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             }
         }
 
@@ -57,7 +57,7 @@
             #expect(request.target.reference == "https://id.example.com/admin/realms/master/users")
             #expect(request.headers[.authorization].map(\.text) == ["Bearer eyJhbGciOiJSUzI1NiJ9"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"username":"alice"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"username":"alice"}"#)
         }
     }
 #endif

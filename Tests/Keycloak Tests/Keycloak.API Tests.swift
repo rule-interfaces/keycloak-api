@@ -12,7 +12,7 @@ import Testing
 
 extension `Keycloak.API Tests` {
     static func text(_ content: [Byte]?) -> Swift.String {
-        Swift::String(decoding: (content ?? []).map(\.bitPattern), as: UTF8.self)
+        Swift::String(decoding: content ?? [], as: UTF8.self)
     }
 
     static func answering(
@@ -23,7 +23,7 @@ extension `Keycloak.API Tests` {
         Keycloak.Path(
             Keycloak.API(sending: { request in
                 if let reference { #expect(request.target.reference == reference) }
-                return HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -85,11 +85,11 @@ extension `Keycloak.API Tests` {
                 #expect(request.headers[.contentType].map(\.text).first?.hasPrefix("multipart/form-data; boundary=") == true)
                 #expect(content.contains(#"name="keystoreFormat""#))
                 #expect(content.contains(#"filename="key.pem""#))
-                return HTTP.Router.Response(status: .ok, headers: [], content: "{}".utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{}"))
             })
         )
         _ = try await keycloak.realm("master").client("c").certificate("jwt.credential").uploadCertificate(
-            file: .init(name: "key.pem", content: "PEM".utf8.map(Byte.init(bitPattern:))),
+            file: .init(name: "key.pem", content: [Byte](utf8: "PEM")),
             keystoreFormat: "Certificate PEM"
         )
     }
@@ -112,7 +112,7 @@ extension `Keycloak.API Tests` {
     )
     func `a refusal gives Keycloak's code and words, and the reply itself`(body: Swift.String, code: Swift.String?, reason: Swift.String?) async {
         let keycloak = Self.answering(.conflict, body)
-        let content = body.utf8.map(Byte.init(bitPattern:))
+        let content = [Byte](utf8: body)
 
         await #expect(throws: Keycloak.Failure.refused(.conflict, code: code, reason: reason, content: content)) {
             _ = try await keycloak.realm("master").users.create(username: "alice")
