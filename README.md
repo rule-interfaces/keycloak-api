@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Keycloak Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Keycloak` (library)
